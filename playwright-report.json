@@ -1,0 +1,503 @@
+{
+  "config": {
+    "configFile": "D:\\Workspace\\automation-test\\posora-autotest-playwrite\\playwright.config.ts",
+    "rootDir": "D:/Workspace/automation-test/posora-autotest-playwrite/tests",
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "reporter": [
+      [
+        "html",
+        {
+          "open": "never"
+        }
+      ],
+      [
+        "json",
+        {
+          "outputFile": "playwright-report.json"
+        }
+      ],
+      [
+        "line",
+        null
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "quiet": false,
+    "projects": [
+      {
+        "outputDir": "D:/Workspace/automation-test/posora-autotest-playwrite/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "D:/Workspace/automation-test/posora-autotest-playwrite/tests",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 120000
+      }
+    ],
+    "shard": null,
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.55.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "excel-tests.spec.ts",
+      "file": "excel-tests.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Excel-driven Test Suite",
+          "file": "excel-tests.spec.ts",
+          "line": 25,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Execute all Excel test cases",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 120000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 36708,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "📁 Tìm thấy 1 file Excel gốc để test:\n"
+                        },
+                        {
+                          "text": "   - sample-test-cases.xlsx\n"
+                        },
+                        {
+                          "text": "\n📄 Processing file: sample-test-cases.xlsx\n"
+                        },
+                        {
+                          "text": "\n📋 Processing sheet: Login Tests (3 test cases)\n"
+                        },
+                        {
+                          "text": "\n🔄 Executing: TC001 - Login thành công\n"
+                        },
+                        {
+                          "text": "   Steps: 8 action(s)\n"
+                        },
+                        {
+                          "text": "Executing: NAVIGATE with params: https://www.saucedemo.com/v1/\n"
+                        },
+                        {
+                          "text": "   ✅ Navigated to https://www.saucedemo.com/v1/\n"
+                        },
+                        {
+                          "text": "Executing: WAIT with params: 1\n"
+                        },
+                        {
+                          "text": "   ✅ Waited 1 seconds\n"
+                        },
+                        {
+                          "text": "Executing: INPUT with params: id=user-name, standard_user\n"
+                        },
+                        {
+                          "text": "   ✅ Filled id=user-name with: standard_user\n"
+                        },
+                        {
+                          "text": "Executing: INPUT with params: id=password, secret_sauce\n"
+                        },
+                        {
+                          "text": "   ✅ Filled id=password with: secret_sauce\n"
+                        },
+                        {
+                          "text": "Executing: CLICK with params: id=login-button\n"
+                        },
+                        {
+                          "text": "   ✅ Clicked: id=login-button\n"
+                        },
+                        {
+                          "text": "Executing: WAIT_UNTIL with params: css=.product_label, visible, 15\n"
+                        },
+                        {
+                          "text": "   ✅ Waited for css=.product_label to be visible\n"
+                        },
+                        {
+                          "text": "Executing: ASSERT_TEXT with params: css=.product_label, Products\n"
+                        },
+                        {
+                          "text": "   ✅ Text assertion passed: \"Products\" found\n"
+                        },
+                        {
+                          "text": "Executing: SCREENSHOT with params: login_success.png\n"
+                        },
+                        {
+                          "text": "   ✅ Screenshot saved: login_success.png\n"
+                        },
+                        {
+                          "text": "   ✅ Result: PASS (6476ms)\n"
+                        },
+                        {
+                          "text": "\n🔄 Executing: TC002 - Login với username sai\n"
+                        },
+                        {
+                          "text": "   Steps: 8 action(s)\n"
+                        },
+                        {
+                          "text": "Executing: NAVIGATE with params: https://www.saucedemo.com/v1/\n"
+                        },
+                        {
+                          "text": "   ✅ Navigated to https://www.saucedemo.com/v1/\n"
+                        },
+                        {
+                          "text": "Executing: WAIT with params: 1\n"
+                        },
+                        {
+                          "text": "   ✅ Waited 1 seconds\n"
+                        },
+                        {
+                          "text": "Executing: INPUT with params: id=user-name, invalid_user\n"
+                        },
+                        {
+                          "text": "   ✅ Filled id=user-name with: invalid_user\n"
+                        },
+                        {
+                          "text": "Executing: INPUT with params: id=password, secret_sauce\n"
+                        },
+                        {
+                          "text": "   ✅ Filled id=password with: secret_sauce\n"
+                        },
+                        {
+                          "text": "Executing: CLICK with params: id=login-button\n"
+                        },
+                        {
+                          "text": "   ✅ Clicked: id=login-button\n"
+                        },
+                        {
+                          "text": "Executing: WAIT_UNTIL with params: css=[data-test=\"error\"], visible, 10\n"
+                        },
+                        {
+                          "text": "   ✅ Waited for css=[data-test=\"error\"] to be visible\n"
+                        },
+                        {
+                          "text": "Executing: ASSERT_TEXT with params: css=[data-test=\"error\"], Epic sadface\n"
+                        },
+                        {
+                          "text": "   ✅ Text assertion passed: \"Epic sadface\" found\n"
+                        },
+                        {
+                          "text": "Executing: SCREENSHOT with params: login_failed.png\n"
+                        },
+                        {
+                          "text": "   ✅ Screenshot saved: login_failed.png\n"
+                        },
+                        {
+                          "text": "   ✅ Result: PASS (1783ms)\n"
+                        },
+                        {
+                          "text": "\n🔄 Executing: TC003 - Login với password sai\n"
+                        },
+                        {
+                          "text": "   Steps: 8 action(s)\n"
+                        },
+                        {
+                          "text": "Executing: NAVIGATE with params: https://www.saucedemo.com/v1/\n"
+                        },
+                        {
+                          "text": "   ✅ Navigated to https://www.saucedemo.com/v1/\n"
+                        },
+                        {
+                          "text": "Executing: WAIT with params: 1\n"
+                        },
+                        {
+                          "text": "   ✅ Waited 1 seconds\n"
+                        },
+                        {
+                          "text": "Executing: INPUT with params: id=user-name, standard_user\n"
+                        },
+                        {
+                          "text": "   ✅ Filled id=user-name with: standard_user\n"
+                        },
+                        {
+                          "text": "Executing: INPUT with params: id=password, wrong_password\n"
+                        },
+                        {
+                          "text": "   ✅ Filled id=password with: wrong_password\n"
+                        },
+                        {
+                          "text": "Executing: CLICK with params: id=login-button\n"
+                        },
+                        {
+                          "text": "   ✅ Clicked: id=login-button\n"
+                        },
+                        {
+                          "text": "Executing: WAIT_UNTIL with params: css=[data-test=\"error\"], visible, 10\n"
+                        },
+                        {
+                          "text": "   ✅ Waited for css=[data-test=\"error\"] to be visible\n"
+                        },
+                        {
+                          "text": "Executing: ASSERT_TEXT with params: css=[data-test=\"error\"], Epic sadface\n"
+                        },
+                        {
+                          "text": "   ✅ Text assertion passed: \"Epic sadface\" found\n"
+                        },
+                        {
+                          "text": "Executing: SCREENSHOT with params: wrong_password.png\n"
+                        },
+                        {
+                          "text": "   ✅ Screenshot saved: wrong_password.png\n"
+                        },
+                        {
+                          "text": "   ✅ Result: PASS (1797ms)\n"
+                        },
+                        {
+                          "text": "\n📊 Sheet \"Login Tests\" completed:\n"
+                        },
+                        {
+                          "text": "   Total: 3 | Passed: 3 | Failed: 0 | Time: 10.06s\n"
+                        },
+                        {
+                          "text": "📄 Đã ghi kết quả test vào: sample-test-cases_results_2025-08-25T16-21-14.xlsx\n"
+                        },
+                        {
+                          "text": "📄 Đã ghi kết quả cho sheet \"Login Tests\"\n"
+                        },
+                        {
+                          "text": "\n📋 Processing sheet: Navigation Tests (2 test cases)\n"
+                        },
+                        {
+                          "text": "\n🔄 Executing: TC004 - Navigation to Products page\n"
+                        },
+                        {
+                          "text": "   Steps: 7 action(s)\n"
+                        },
+                        {
+                          "text": "Executing: NAVIGATE with params: https://www.saucedemo.com/v1/\n"
+                        },
+                        {
+                          "text": "   ✅ Navigated to https://www.saucedemo.com/v1/\n"
+                        },
+                        {
+                          "text": "Executing: INPUT with params: id=user-name, standard_user\n"
+                        },
+                        {
+                          "text": "   ✅ Filled id=user-name with: standard_user\n"
+                        },
+                        {
+                          "text": "Executing: INPUT with params: id=password, secret_sauce\n"
+                        },
+                        {
+                          "text": "   ✅ Filled id=password with: secret_sauce\n"
+                        },
+                        {
+                          "text": "Executing: CLICK with params: id=login-button\n"
+                        },
+                        {
+                          "text": "   ✅ Clicked: id=login-button\n"
+                        },
+                        {
+                          "text": "Executing: WAIT_UNTIL with params: css=.product_label, visible, 15\n"
+                        },
+                        {
+                          "text": "   ✅ Waited for css=.product_label to be visible\n"
+                        },
+                        {
+                          "text": "Executing: ASSERT_VISIBLE with params: css=.inventory_list\n"
+                        },
+                        {
+                          "text": "   ✅ Element is visible: css=.inventory_list\n"
+                        },
+                        {
+                          "text": "Executing: SCREENSHOT with params: products_page.png\n"
+                        },
+                        {
+                          "text": "   ✅ Screenshot saved: products_page.png\n"
+                        },
+                        {
+                          "text": "   ✅ Result: PASS (870ms)\n"
+                        },
+                        {
+                          "text": "\n🔄 Executing: TC005 - Add product to cart\n"
+                        },
+                        {
+                          "text": "   Steps: 8 action(s)\n"
+                        },
+                        {
+                          "text": "Executing: NAVIGATE with params: https://www.saucedemo.com/v1/\n"
+                        },
+                        {
+                          "text": "   ✅ Navigated to https://www.saucedemo.com/v1/\n"
+                        },
+                        {
+                          "text": "Executing: INPUT with params: id=user-name, standard_user\n"
+                        },
+                        {
+                          "text": "   ✅ Filled id=user-name with: standard_user\n"
+                        },
+                        {
+                          "text": "Executing: INPUT with params: id=password, secret_sauce\n"
+                        },
+                        {
+                          "text": "   ✅ Filled id=password with: secret_sauce\n"
+                        },
+                        {
+                          "text": "Executing: CLICK with params: id=login-button\n"
+                        },
+                        {
+                          "text": "   ✅ Clicked: id=login-button\n"
+                        },
+                        {
+                          "text": "Executing: WAIT_UNTIL with params: css=.inventory_list, visible, 15\n"
+                        },
+                        {
+                          "text": "   ✅ Waited for css=.inventory_list to be visible\n"
+                        },
+                        {
+                          "text": "Executing: CLICK with params: css=[data-test=\"add-to-cart-sauce-labs-backpack\"]\n"
+                        },
+                        {
+                          "text": "   ❌ Click failed: page.waitForSelector: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-test=\"add-to-cart-sauce-labs-backpack\"]') to be visible\u001b[22m\n\n"
+                        },
+                        {
+                          "text": "   ❌ Result: FAIL (10894ms)\n"
+                        },
+                        {
+                          "text": "\n📊 Sheet \"Navigation Tests\" completed:\n"
+                        },
+                        {
+                          "text": "   Total: 2 | Passed: 1 | Failed: 1 | Time: 11.76s\n"
+                        },
+                        {
+                          "text": "📄 Đã ghi kết quả test vào: sample-test-cases_results_2025-08-25T16-21-25.xlsx\n"
+                        },
+                        {
+                          "text": "📄 Đã ghi kết quả cho sheet \"Navigation Tests\"\n"
+                        },
+                        {
+                          "text": "\n📋 Processing sheet: Form Tests (1 test cases)\n"
+                        },
+                        {
+                          "text": "\n🔄 Executing: TC006 - Contact form submission\n"
+                        },
+                        {
+                          "text": "   Steps: 9 action(s)\n"
+                        },
+                        {
+                          "text": "Executing: NAVIGATE with params: https://example.com/contact\n"
+                        },
+                        {
+                          "text": "   ✅ Navigated to https://example.com/contact\n"
+                        },
+                        {
+                          "text": "Executing: WAIT with params: 2\n"
+                        },
+                        {
+                          "text": "   ✅ Waited 2 seconds\n"
+                        },
+                        {
+                          "text": "Executing: INPUT with params: css=#name, John Doe\n"
+                        },
+                        {
+                          "text": "   ❌ Input failed: page.waitForSelector: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#name') to be visible\u001b[22m\n\n"
+                        },
+                        {
+                          "text": "   ❌ Result: FAIL (13960ms)\n"
+                        },
+                        {
+                          "text": "\n📊 Sheet \"Form Tests\" completed:\n"
+                        },
+                        {
+                          "text": "   Total: 1 | Passed: 0 | Failed: 1 | Time: 13.96s\n"
+                        },
+                        {
+                          "text": "📄 Đã ghi kết quả test vào: sample-test-cases_results_2025-08-25T16-21-39.xlsx\n"
+                        },
+                        {
+                          "text": "📄 Đã ghi kết quả cho sheet \"Form Tests\"\n"
+                        },
+                        {
+                          "text": "\n📊 Generating test reports...\n"
+                        },
+                        {
+                          "text": "📊 HTML Report generated: reports\\test-report-2025-08-25_23-21-39.html\n"
+                        },
+                        {
+                          "text": "📄 JSON Report generated: reports\\test-report-2025-08-25_23-21-39.json\n"
+                        },
+                        {
+                          "text": "\n🎉 Test Execution Summary:\n"
+                        },
+                        {
+                          "text": "   Total Tests: 6\n"
+                        },
+                        {
+                          "text": "   Passed: 4 (66.7%)\n"
+                        },
+                        {
+                          "text": "   Failed: 2 (33.3%)\n"
+                        },
+                        {
+                          "text": "   Total Time: 35.78s\n"
+                        },
+                        {
+                          "text": "\n❌ 2 test(s) failed. Check the reports for details.\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2025-08-25T16:21:03.676Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "0916eb91d823d7687393-5a94964c0947978661bc",
+              "file": "excel-tests.spec.ts",
+              "line": 26,
+              "column": 7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2025-08-25T16:21:02.710Z",
+    "duration": 37891.785,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

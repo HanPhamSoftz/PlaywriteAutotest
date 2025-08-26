@@ -1,0 +1,165 @@
+{
+  "generatedAt": "2025-08-25T16:21:39.817Z",
+  "summary": {
+    "totalSuites": 3,
+    "totalTests": 6,
+    "totalPassed": 4,
+    "totalFailed": 2,
+    "totalTime": 35780
+  },
+  "suites": [
+    {
+      "fileName": "sample-test-cases.xlsx",
+      "sheetName": "Login Tests",
+      "totalTests": 3,
+      "passedTests": 3,
+      "failedTests": 0,
+      "skippedTests": 0,
+      "executionTime": 10056,
+      "testResults": [
+        {
+          "testCase": {
+            "maTestCase": "TC001",
+            "tenTestCase": "Login thành công",
+            "nhomTestCase": "Authentication",
+            "mucDich": "Kiểm tra đăng nhập với thông tin hợp lệ",
+            "cacBuocThucHien": "NAVIGATE|https://www.saucedemo.com/v1/\nWAIT|1\nINPUT|id=user-name|standard_user\nINPUT|id=password|secret_sauce\nCLICK|id=login-button\nWAIT_UNTIL|css=.product_label|visible|15\nASSERT_TEXT|css=.product_label|Products\nSCREENSHOT|login_success.png",
+            "ketQuaMongMuon": "Products page should be displayed after successful login",
+            "ketQuaThucTe": "PASS",
+            "moTaKetQua": "Test passed successfully",
+            "status": "PASS",
+            "executionTime": 6476,
+            "error": "",
+            "screenshot": ""
+          },
+          "passed": true,
+          "executionTime": 6476,
+          "screenshot": "",
+          "error": ""
+        },
+        {
+          "testCase": {
+            "maTestCase": "TC002",
+            "tenTestCase": "Login với username sai",
+            "nhomTestCase": "Authentication",
+            "mucDich": "Kiểm tra đăng nhập với username không tồn tại",
+            "cacBuocThucHien": "NAVIGATE|https://www.saucedemo.com/v1/\nWAIT|1\nINPUT|id=user-name|invalid_user\nINPUT|id=password|secret_sauce\nCLICK|id=login-button\nWAIT_UNTIL|css=[data-test=\"error\"]|visible|10\nASSERT_TEXT|css=[data-test=\"error\"]|Epic sadface\nSCREENSHOT|login_failed.png",
+            "ketQuaMongMuon": "Error message should be displayed for invalid username",
+            "ketQuaThucTe": "PASS",
+            "moTaKetQua": "Test passed successfully",
+            "status": "PASS",
+            "executionTime": 1783,
+            "error": "",
+            "screenshot": ""
+          },
+          "passed": true,
+          "executionTime": 1783,
+          "screenshot": "",
+          "error": ""
+        },
+        {
+          "testCase": {
+            "maTestCase": "TC003",
+            "tenTestCase": "Login với password sai",
+            "nhomTestCase": "Authentication",
+            "mucDich": "Kiểm tra đăng nhập với password không đúng",
+            "cacBuocThucHien": "NAVIGATE|https://www.saucedemo.com/v1/\nWAIT|1\nINPUT|id=user-name|standard_user\nINPUT|id=password|wrong_password\nCLICK|id=login-button\nWAIT_UNTIL|css=[data-test=\"error\"]|visible|10\nASSERT_TEXT|css=[data-test=\"error\"]|Epic sadface\nSCREENSHOT|wrong_password.png",
+            "ketQuaMongMuon": "Error message should be displayed for wrong password",
+            "ketQuaThucTe": "PASS",
+            "moTaKetQua": "Test passed successfully",
+            "status": "PASS",
+            "executionTime": 1797,
+            "error": "",
+            "screenshot": ""
+          },
+          "passed": true,
+          "executionTime": 1797,
+          "screenshot": "",
+          "error": ""
+        }
+      ]
+    },
+    {
+      "fileName": "sample-test-cases.xlsx",
+      "sheetName": "Navigation Tests",
+      "totalTests": 2,
+      "passedTests": 1,
+      "failedTests": 1,
+      "skippedTests": 0,
+      "executionTime": 11764,
+      "testResults": [
+        {
+          "testCase": {
+            "maTestCase": "TC004",
+            "tenTestCase": "Navigation to Products page",
+            "nhomTestCase": "Navigation",
+            "mucDich": "Kiểm tra điều hướng đến trang sản phẩm",
+            "cacBuocThucHien": "NAVIGATE|https://www.saucedemo.com/v1/\nINPUT|id=user-name|standard_user\nINPUT|id=password|secret_sauce\nCLICK|id=login-button\nWAIT_UNTIL|css=.product_label|visible|15\nASSERT_VISIBLE|css=.inventory_list\nSCREENSHOT|products_page.png",
+            "ketQuaMongMuon": "Products inventory should be visible",
+            "ketQuaThucTe": "PASS",
+            "moTaKetQua": "Test passed successfully",
+            "status": "PASS",
+            "executionTime": 870,
+            "error": "",
+            "screenshot": ""
+          },
+          "passed": true,
+          "executionTime": 870,
+          "screenshot": "",
+          "error": ""
+        },
+        {
+          "testCase": {
+            "maTestCase": "TC005",
+            "tenTestCase": "Add product to cart",
+            "nhomTestCase": "Shopping Cart",
+            "mucDich": "Kiểm tra thêm sản phẩm vào giỏ hàng",
+            "cacBuocThucHien": "NAVIGATE|https://www.saucedemo.com/v1/\nINPUT|id=user-name|standard_user\nINPUT|id=password|secret_sauce\nCLICK|id=login-button\nWAIT_UNTIL|css=.inventory_list|visible|15\nCLICK|css=[data-test=\"add-to-cart-sauce-labs-backpack\"]\nASSERT_TEXT|css=.shopping_cart_badge|1\nSCREENSHOT|cart_with_item.png",
+            "ketQuaMongMuon": "Cart badge should show 1 item",
+            "ketQuaThucTe": "FAIL",
+            "moTaKetQua": "Click failed: page.waitForSelector: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-test=\"add-to-cart-sauce-labs-backpack\"]') to be visible\u001b[22m\n",
+            "status": "FAIL",
+            "executionTime": 10894,
+            "error": "Click failed: page.waitForSelector: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-test=\"add-to-cart-sauce-labs-backpack\"]') to be visible\u001b[22m\n",
+            "screenshot": "./screenshots/failed_TC005_1756138885697.png"
+          },
+          "passed": false,
+          "executionTime": 10894,
+          "screenshot": "./screenshots/failed_TC005_1756138885697.png",
+          "error": "Click failed: page.waitForSelector: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-test=\"add-to-cart-sauce-labs-backpack\"]') to be visible\u001b[22m\n"
+        }
+      ]
+    },
+    {
+      "fileName": "sample-test-cases.xlsx",
+      "sheetName": "Form Tests",
+      "totalTests": 1,
+      "passedTests": 0,
+      "failedTests": 1,
+      "skippedTests": 0,
+      "executionTime": 13960,
+      "testResults": [
+        {
+          "testCase": {
+            "maTestCase": "TC006",
+            "tenTestCase": "Contact form submission",
+            "nhomTestCase": "Forms",
+            "mucDich": "Kiểm tra submit form liên hệ",
+            "cacBuocThucHien": "NAVIGATE|https://example.com/contact\nWAIT|2\nINPUT|css=#name|John Doe\nINPUT|css=#email|john@example.com\nINPUT|css=#message|This is a test message\nCLICK|css=#submit-button\nWAIT_UNTIL|css=.success-message|visible|10\nASSERT_TEXT|css=.success-message|Thank you\nSCREENSHOT|form_success.png",
+            "ketQuaMongMuon": "Success message should be displayed after form submission",
+            "ketQuaThucTe": "FAIL",
+            "moTaKetQua": "Input failed: page.waitForSelector: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#name') to be visible\u001b[22m\n",
+            "status": "FAIL",
+            "executionTime": 13960,
+            "error": "Input failed: page.waitForSelector: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#name') to be visible\u001b[22m\n",
+            "screenshot": "./screenshots/failed_TC006_1756138899724.png"
+          },
+          "passed": false,
+          "executionTime": 13960,
+          "screenshot": "./screenshots/failed_TC006_1756138899724.png",
+          "error": "Input failed: page.waitForSelector: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#name') to be visible\u001b[22m\n"
+        }
+      ]
+    }
+  ]
+}

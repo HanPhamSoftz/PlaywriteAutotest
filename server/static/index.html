@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Playwright Test Runner</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="main-content">
+        <div class="control-panel">
+          <h3>🎮 Test Controls</h3>
+
+          <!-- Status Indicator -->
+          <div class="status-section">
+            <div id="statusIndicator" class="status-ready">⏸️ Sẵn sàng</div>
+            <div
+              id="progressBar"
+              class="progress-bar"
+              style="display: none"
+            ></div>
+          </div>
+
+          <div class="button-group">
+            <button id="runExcelTests" class="run-btn btn-primary">
+              🧪 Run Excel Tests
+            </button>
+            <button id="runDebugMode" class="run-btn btn-warning">
+              🐛 Run Debug Mode
+            </button>
+            <button id="runHeadedMode" class="run-btn btn-success">
+              👁️ Run Headed Mode
+            </button>
+            <button id="runCustom" class="run-btn btn-secondary">
+              ⚙️ Run Custom
+            </button>
+            <button id="stopBtn" class="btn-danger" style="display: none">
+              🛑 Stop All Tests
+            </button>
+          </div>
+
+          <div class="options-section">
+            <h4>⚙️ Options</h4>
+            <div class="option-group">
+              <input type="checkbox" id="headed" />
+              <label for="headed">Show Browser Window</label>
+            </div>
+            <div class="option-group">
+              <input type="checkbox" id="debug" />
+              <label for="debug">Debug Mode</label>
+            </div>
+            <div class="option-group">
+              <input type="checkbox" id="retry" />
+              <label for="retry">Retry Failed Tests</label>
+            </div>
+          </div>
+
+          <div class="file-upload">
+            <h4>📁 Test Files</h4>
+            <div class="upload-area" id="uploadArea">
+              <div class="upload-icon">📁</div>
+              <div class="upload-text">
+                Click to select or drag & drop test files/folders
+              </div>
+            </div>
+            <input
+              type="file"
+              id="fileInput"
+              class="file-input"
+              multiple
+              webkitdirectory
+              directory
+            />
+            <div class="selected-files" id="selectedFiles"></div>
+          </div>
+
+          <div class="options-section">
+            <h4>🎯 Target</h4>
+            <input
+              type="text"
+              id="spec"
+              placeholder="tests/excel-tests.spec.ts or leave empty for all"
+              style="
+                width: 100%;
+                padding: 10px;
+                border: 2px solid #e2e8f0;
+                border-radius: 6px;
+                font-size: 14px;
+              "
+            />
+          </div>
+        </div>
+
+        <div class="log-panel">
+          <div class="log-header">
+            <h3>📋 Test Output</h3>
+            <div class="log-controls">
+              <button id="clear-log" class="btn btn-small btn-secondary">
+                Clear
+              </button>
+              <button id="open-report" class="btn btn-small btn-success">
+                📊 Report
+              </button>
+            </div>
+          </div>
+          <div class="log-content" id="log-output"></div>
+        </div>
+      </div>
+
+      <div class="status-bar">
+        <div class="status-indicator status-idle" id="status">
+          <span>⏸️</span>
+          <span>Ready to run tests</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress"></div>
+        </div>
+        <div style="margin-top: 10px; font-size: 12px; color: #666">
+          <span id="process-count">No active processes</span>
+        </div>
+      </div>
+
+      <!-- UI Responsiveness Indicator -->
+      <div class="ui-status" id="uiStatus">
+        <span id="uiStatusText">UI Responsive</span>
+      </div>
+    </div>
+
+    <script>
+      // Web Worker for non-blocking test execution
+      let testWorker = null;
+
+      // Utility functions
+      function setStatus(status, text) {
+        const statusEl = document.getElementById("status");
+        statusEl.className = `status-indicator status-${status}`;
+        statusEl.innerHTML = `<span>${getStatusIcon(
+          status
+        )}</span><span>${text}</span>`;
+      }
+
+      function getStatusIcon(status) {
+        const icons = {
+          idle: "⏸️",
+          running: "🔄",
+          success: "✅",
+          error: "❌",
+        };
+        return icons[status] || "⏸️";
+      }
+
+      // Cải thiện hiển thị log
+      function appendLog(content) {
+        const logContainer = document.getElementById("log-output");
+        if (!logContainer) return;
+
+        // Làm sạch content trước khi hiển thị
+        const cleanContent = content
+          .replace(/\n/g, "<br>")
+          .replace(/✅/g, '<span class="log-success">✅</span>')
+          .replace(/❌/g, '<span class="log-error">❌</span>')
+          .replace(/⚠️/g, '<span class="log-warning">⚠️</span>')
+          .replace(/📄/g, '<span class="log-info">📄</span>')
+          .replace(/📊/g, '<span class="log-info">📊</span>')
+          .replace(/🔄/g, '<span class="log-info">🔄</span>')
+          .replace(/🎯/g, '<span class="log-info">🎯</span>')
+          .replace(/🛑/g, '<span class="log-warning">🛑</span>')
+          .replace(/🎉/g, '<span class="log-success">🎉</span>')
+          .replace(/💥/g, '<span class="log-error">💥</span>')
+          .replace(/⏱️/g, '<span class="log-info">⏱️</span>')
+          .replace(/⏰/g, '<span class="log-warning">⏰</span>')
+          .replace(/🔧/g, '<span class="log-info">🔧</span>')
+          .replace(/📁/g, '<span class="log-info">📁</span>')
+          .replace(/📋/g, '<span class="log-info">📋</span>')
+          .replace(/🧹/g, '<span class="log-info">🧹</span>')
+          .replace(/🗑️/g, '<span class="log-warning">🗑️</span>')
+          .replace(/💡/g, '<span class="log-info">💡</span>');
+
+        logContainer.innerHTML += cleanContent;
+        logContainer.scrollTop = logContainer.scrollHeight;
+      }
+
+      function clearLog() {
+        const logContainer = document.getElementById("log-output");
+        if (logContainer) {
+          logContainer.innerHTML = "";
+        }
+      }
+
+      function updateProgress(percent) {
+        document.getElementById("progress").style.width = percent + "%";
+      }
+
+      // File upload handling
+      const uploadArea = document.getElementById("uploadArea");
+      const fileInput = document.getElementById("fileInput");
+      const selectedFiles = document.getElementById("selectedFiles");
+      let selectedFileList = [];
+
+      uploadArea.addEventListener("click", () => fileInput.click());
+
+      uploadArea.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        uploadArea.classList.add("dragover");
+      });
+
+      uploadArea.addEventListener("dragleave", () => {
+        uploadArea.classList.remove("dragover");
+      });
+
+      uploadArea.addEventListener("drop", (e) => {
+        e.preventDefault();
+        uploadArea.classList.remove("dragover");
+        handleFiles(e.dataTransfer.files);
+      });
+
+      fileInput.addEventListener("change", (e) => {
+        handleFiles(e.target.files);
+      });
+
+      function handleFiles(files) {
+        Array.from(files).forEach((file) => {
+          if (!selectedFileList.find((f) => f.name === file.name)) {
+            selectedFileList.push(file);
+          }
+        });
+        updateFileList();
+      }
+
+      function updateFileList() {
+        selectedFiles.innerHTML = selectedFileList
+          .map(
+            (file) => `
+          <div class="file-item">
+            <span class="file-name">${file.name}</span>
+            <button class="remove-file" onclick="removeFile('${file.name}')">×</button>
+          </div>
+        `
+          )
+          .join("");
+      }
+
+      function removeFile(fileName) {
+        selectedFileList = selectedFileList.filter((f) => f.name !== fileName);
+        updateFileList();
+      }
+
+      // Test execution state
+      let isTestRunning = false;
+      let currentTestProcess = null;
+      let testStartTime = null;
+      let testTimeout = null;
+
+      // Notification system
+      function showNotification(message, type = "info") {
+        const notification = document.createElement("div");
+        notification.className = `notification notification-${type}`;
+        notification.textContent = message;
+        notification.style.cssText = `
+          position: fixed;
+          top: 20px;
+          right: 20px;
+          padding: 12px 20px;
+          border-radius: 8px;
+          color: white;
+          font-weight: bold;
+          z-index: 1000;
+          animation: slideIn 0.3s ease;
+        `;
+
+        // Set background color based on type
+        const colors = {
+          info: "#667eea",
+          success: "#48bb78",
+          warning: "#ed8936",
+          error: "#e53e3e",
+        };
+        notification.style.background = colors[type] || colors.info;
+
+        document.body.appendChild(notification);
+
+        // Remove after 3 seconds
+        setTimeout(() => {
+          notification.style.animation = "slideOut 0.3s ease";
+          setTimeout(() => {
+            if (notification.parentNode) {
+              notification.parentNode.removeChild(notification);
+            }
+          }, 300);
+        }, 3000);
+      }
+
+      // CSS animations đã được chuyển vào file style.css
+
+      // Update UI based on test state
+      function updateTestState(running) {
+        isTestRunning = running;
+        const runButtons = document.querySelectorAll(".run-btn");
+        const stopButton = document.getElementById("stopBtn");
+
+        runButtons.forEach((btn) => {
+          btn.disabled = running;
+          btn.style.opacity = running ? "0.5" : "1";
+        });
+
+        if (stopButton) {
+          stopButton.style.display = running ? "block" : "none";
+        }
+
+        // Update status indicator
+        const statusIndicator = document.getElementById("statusIndicator");
+        if (statusIndicator) {
+          statusIndicator.textContent = running
+            ? "🔄 Đang chạy test..."
+            : "⏸️ Sẵn sàng";
+          statusIndicator.className = running
+            ? "status-running"
+            : "status-ready";
+        }
+      }
+
+      // Start test execution
+      async function startTest(command, options = {}) {
+        if (isTestRunning) {
+          showNotification(
+            "⚠️ Test đang chạy. Vui lòng đợi hoặc dừng test hiện tại.",
+            "warning"
+          );
+          return;
+        }
+
+        // Clear previous output
+        clearLog();
+
+        // Update UI state
+        updateTestState(true);
+        testStartTime = Date.now();
+
+        // Show progress
+        showNotification("🚀 Bắt đầu chạy test...", "info");
+
+        // Start progress bar
+        startProgressBar();
+
+        try {
+          const response = await fetch(
+            `/api/run?${new URLSearchParams(options)}`
+          );
+
+          if (!response.ok) {
+            const errorText = await response.text();
+            throw new Error(errorText);
+          }
+
+          const reader = response.body.getReader();
+          const decoder = new TextDecoder();
+
+          while (true) {
+            const { done, value } = await reader.read();
+            if (done) break;
+
+            const chunk = decoder.decode(value);
+            appendLog(chunk);
+
+            // Update progress
+            updateProgressBar();
+          }
+        } catch (error) {
+          console.error("Test execution error:", error);
+          appendLog(`\n💥 Lỗi khi chạy test: ${error.message}\n`);
+          showNotification("❌ Test thất bại!", "error");
+        } finally {
+          // Test completed
+          updateTestState(false);
+          stopProgressBar();
+
+          const executionTime = Date.now() - testStartTime;
+          appendLog(
+            `\n⏱️ Tổng thời gian thực thi: ${(executionTime / 1000).toFixed(
+              2
+            )}s\n`
+          );
+          appendLog(`📊 Test đã hoàn thành!\n`);
+
+          showNotification("✅ Test hoàn thành!", "success");
+
+          // Clear timeout
+          if (testTimeout) {
+            clearTimeout(testTimeout);
+            testTimeout = null;
+          }
+        }
+      }
+
+      // Progress bar functions
+      function startProgressBar() {
+        const progressBar = document.getElementById("progressBar");
+        if (progressBar) {
+          progressBar.style.display = "block";
+          progressBar.style.width = "0%";
+          progressBar.style.transition = "width 0.3s ease";
+        }
+      }
+
+      function updateProgressBar() {
+        const progressBar = document.getElementById("progressBar");
+        if (progressBar && testStartTime) {
+          const elapsed = Date.now() - testStartTime;
+          const progress = Math.min((elapsed / (10 * 60 * 1000)) * 100, 100); // 10 phút max
+          progressBar.style.width = `${progress}%`;
+        }
+      }
+
+      function stopProgressBar() {
+        const progressBar = document.getElementById("progressBar");
+        if (progressBar) {
+          progressBar.style.display = "none";
+        }
+      }
+
+      // Event listeners for test buttons
+      document.getElementById("runExcelTests").addEventListener("click", () => {
+        startTest("excel", { target: "tests/excel-tests.spec.ts" });
+      });
+
+      document.getElementById("runDebugMode").addEventListener("click", () => {
+        startTest("debug", { debug: "true" });
+      });
+
+      document.getElementById("runHeadedMode").addEventListener("click", () => {
+        startTest("headed", { headed: "true" });
+      });
+
+      document.getElementById("runCustom").addEventListener("click", () => {
+        const target = document.getElementById("spec").value.trim();
+        if (!target) {
+          showNotification("⚠️ Vui lòng nhập target test file!", "warning");
+          return;
+        }
+        startTest("custom", { target });
+      });
+
+      document.getElementById("stopBtn").addEventListener("click", async () => {
+        if (!isTestRunning) return;
+
+        try {
+          const response = await fetch("/api/stop", { method: "POST" });
+          if (response.ok) {
+            showNotification("🛑 Đã dừng test!", "info");
+            updateTestState(false);
+            stopProgressBar();
+          } else {
+            showNotification("❌ Không thể dừng test!", "error");
+          }
+        } catch (error) {
+          console.error("Stop test error:", error);
+          showNotification("❌ Lỗi khi dừng test!", "error");
+        }
+      });
+
+      // Event listeners for other buttons
+      document.getElementById("clear-log").addEventListener("click", clearLog);
+
+      document
+        .getElementById("open-report")
+        .addEventListener("click", async () => {
+          setStatus("running", "Opening report...");
+          try {
+            await fetch("/api/report/open");
+            setStatus("success", "Report opened");
+          } catch (err) {
+            setStatus("error", "Failed to open report");
+            appendLog(`\n❌ Failed to open report: ${err.message}\n`);
+          }
+        });
+
+      // Initialize
+      updateProgress(0);
+      appendLog("🎭 Playwright Test Runner ready!\n");
+      appendLog("Select a test type and click run to start testing.\n\n");
+
+      // Update process count periodically
+      function updateProcessCount() {
+        fetch("/api/status")
+          .then((response) => response.json())
+          .then((data) => {
+            const processCountEl = document.getElementById("process-count");
+            if (data.activeCount > 0) {
+              processCountEl.textContent = `${data.activeCount} active process(es)`;
+              processCountEl.style.color = "#e53e3e";
+            } else {
+              processCountEl.textContent = "No active processes";
+              processCountEl.style.color = "#666";
+            }
+          })
+          .catch((err) => {
+            console.error("Failed to get process status:", err);
+          });
+      }
+
+      // Update every 5 seconds
+      setInterval(updateProcessCount, 5000);
+      updateProcessCount();
+
+      // Add UI responsiveness indicator
+      let lastInteraction = Date.now();
+      let uiResponsive = true;
+      const uiStatus = document.getElementById("uiStatus");
+      const uiStatusText = document.getElementById("uiStatusText");
+
+      document.addEventListener("mousemove", () => {
+        lastInteraction = Date.now();
+        if (!uiResponsive) {
+          uiResponsive = true;
+          updateUIStatus("responsive", "UI Responsive");
+        }
+      });
+
+      document.addEventListener("click", () => {
+        lastInteraction = Date.now();
+        if (!uiResponsive) {
+          uiResponsive = true;
+          updateUIStatus("responsive", "UI Responsive");
+        }
+      });
+
+      document.addEventListener("scroll", () => {
+        lastInteraction = Date.now();
+        if (!uiResponsive) {
+          uiResponsive = true;
+          updateUIStatus("responsive", "UI Responsive");
+        }
+      });
+
+      function updateUIStatus(type, text) {
+        uiStatus.className = `ui-status visible ${type}`;
+        uiStatusText.textContent = text;
+
+        // Hide after 3 seconds
+        setTimeout(() => {
+          uiStatus.classList.remove("visible");
+        }, 3000);
+      }
+
+      // Monitor UI responsiveness
+      setInterval(() => {
+        const now = Date.now();
+        if (now - lastInteraction > 3000) {
+          // 3 seconds no interaction
+          if (uiResponsive) {
+            uiResponsive = false;
+            updateUIStatus("hanging", "UI May Be Hanging");
+          }
+        }
+      }, 2000);
+
+      // Test UI responsiveness with a simple animation
+      setInterval(() => {
+        if (uiResponsive) {
+          // This will only run if UI is responsive
+          const testElement = document.createElement("div");
+          testElement.style.position = "absolute";
+          testElement.style.left = "-9999px";
+          testElement.style.top = "-9999px";
+          testElement.style.width = "1px";
+          testElement.style.height = "1px";
+          document.body.appendChild(testElement);
+          document.body.removeChild(testElement);
+        }
+      }, 5000);
+    </script>
+  </body>
+</html>

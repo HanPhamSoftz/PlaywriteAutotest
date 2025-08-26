@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "strict": false,
+    "types": ["node"]
+  },
+  "include": ["scripts/**/*", "tests/**/*", "utils/**/*", "types/**/*"],
+  "exclude": ["node_modules", "playwright-report", "test-results", "reports"]
+}
+
+
